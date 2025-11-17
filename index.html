@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>آزمایشگاه معادلات خطی — ریاضی نهم</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- گوگل فونت (اختیاری) -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🔬➗</div>
+      <div>
+        <h1>آزمایشگاه معادلات خطی</h1>
+        <p class="subtitle">ریاضی نهم — تعاملی، فارسی، موبایل‌پسند</p>
+      </div>
+    </div>
+    <button id="open-tutorial" class="btn">آموزش</button>
+  </header>
+
+  <main class="container">
+    <!-- معرفی کوتاه -->
+    <section class="intro card">
+      <h2>چی یاد می‌گیریم؟</h2>
+      <ul>
+        <li>حل گام‌به‌گام معادلات خطی ساده (مثال: \(2x+3=11\)).</li>
+        <li>شناخت پارامترهای خط y = mx + b و تغییر آن‌ها به‌صورت آزمایشی.</li>
+        <li>رسم خط به‌صورت تعاملی و مشاهده‌ی تقاطع با محورها.</li>
+      </ul>
+    </section>
+
+    <!-- آزمایشگاه حل معادله -->
+    <section class="lab card" id="equation-lab">
+      <h2>آزمایشگاه حل معادله</h2>
+      <div class="row">
+        <div class="col">
+          <label>معادله (فرمت: ax + b = c)</label>
+          <input id="equation-input" placeholder="مثال: 2x + 3 = 11" />
+          <div class="controls">
+            <button id="solve-btn" class="btn">حل کن</button>
+            <button id="random-btn" class="btn ghost">مثال تصادفی</button>
+          </div>
+        </div>
+        <div class="col result">
+          <h3>نتیجه و مراحل</h3>
+          <div id="steps" class="steps">اینجا مراحل حل نمایش داده می‌شود.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- آزمایشگاه گرافیک خط -->
+    <section class="lab card" id="graph-lab">
+      <h2>آزمایشگاه خط: y = m x + b</h2>
+      <div class="row">
+        <div class="col controls-graph">
+          <label>شیب m: <span id="m-val">1</span></label>
+          <input id="m-range" type="range" min="-5" max="5" step="0.1" value="1" />
+          <label>عرض از مبدأ b: <span id="b-val">0</span></label>
+          <input id="b-range" type="range" min="-10" max="10" step="0.5" value="0" />
+          <div class="small-controls">
+            <button id="plot-btn" class="btn">رسم</button>
+            <button id="animate-btn" class="btn ghost">انیمیشن شیب</button>
+          </div>
+          <div class="info">
+            <p>نقطهٔ تقاطع با محور y: <strong id="y-int">0</strong></p>
+            <p>نقطهٔ تقاطع با محور x: <strong id="x-int">—</strong></p>
+          </div>
+        </div>
+        <div class="col canvas-col">
+          <canvas id="graph-canvas" width="600" height="400" aria-label="گراف خط"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="card footer">
+      <p>ساخته شده برای معلمان و دانش‌آموزان — می‌توانید این پروژه را روی GitHub Pages آپلود کنید.</p>
+      <div class="credits">راهنما و کد: سیستم آموزشی شما</div>
+    </footer>
+  </main>
+
+  <!-- Modal آموزش -->
+  <div id="tutorial-modal" class="modal">
+    <div class="modal-content">
+      <button class="close" id="close-tutorial">&times;</button>
+      <h2>راهنمای سریع استفاده</h2>
+      <ol>
+        <li>در بخش حل معادله، معادله را به صورت ساده وارد کنید: <code>ax + b = c</code> (مثال: <code>2x+3=11</code>).</li>
+        <li>دکمهٔ «حل کن» را بزنید تا مرحله‌به‌مرحله حل شود.</li>
+        <li>در آزمایشگاه گراف، شیب و عرض از مبدأ را با لغزنده‌ها تغییر دهید و دکمهٔ «رسم» را بزنید.</li>
+        <li>برای انتشار: کافی است این فایل‌ها را در مخزن GitHub قرار دهید و در تنظیمات Pages شاخهٔ اصلی را فعال کنید.</li>
+      </ol>
+      <p>خوشحال می‌شویم اگر بازخورد یا فعالیت‌های اضافی برای دانش‌آموزان ارسال کنید.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
